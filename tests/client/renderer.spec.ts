@@ -136,6 +136,52 @@ describe('patching a second revision', () => {
 		expect(textOf(root, '.dil-text')).toBe('two')
 	})
 
+	it('moves a bar instead of replaying its grow-in on every revision', () => {
+		// Dragging a slider is a stream of revisions, not a stream of new charts. The
+		// first version re-rendered the whole SVG, so every step replaced both <rect>
+		// nodes and re-armed `dil-grow`: the bars dropped to zero and climbed back,
+		// once per slider step. Identity is the fix, so identity is what is pinned.
+		const root = container()
+		// The axis rescales, so scaling *both* bars by the same factor keeps their pixel
+		// heights and would prove nothing; one bar moves against a fixed one instead.
+		const revision = (plus: number): DilNode => ({
+			t: 'chart',
+			p: { type: 'bar', height: 200, data: [{ label: 'Plus', value: plus }, { label: 'Pro', value: 50 }] },
+			c: []
+		})
+		const view = mount(root, revision(5))
+		const bars = [...root.querySelectorAll('.dil-chart-bar')]
+		const svg = root.querySelector('.dil-chart-svg')
+		const before = bars.map((bar) => Number(bar.getAttribute('height')))
+		expect(bars).toHaveLength(2)
+
+		view.update(revision(40))
+		const after = [...root.querySelectorAll('.dil-chart-bar')]
+		expect(after[0]).toBe(bars[0])
+		expect(after[1]).toBe(bars[1])
+		expect(root.querySelector('.dil-chart-svg')).toBe(svg)
+		expect(Number(after[0]!.getAttribute('height'))).toBeGreaterThan(before[0]!)
+		// The unchanged bar keeps its geometry: only what moved is written.
+		expect(Number(after[1]!.getAttribute('height'))).toBe(before[1]!)
+	})
+
+	it('keeps a pie slice across a revision and only redraws its arc', () => {
+		const root = container()
+		const revision = (value: number): DilNode => ({
+			t: 'pie-chart',
+			p: { data: [{ label: 'a', value }, { label: 'b', value: 3 }] },
+			c: []
+		})
+		const view = mount(root, revision(1))
+		const slices = [...root.querySelectorAll('.dil-chart-slice')]
+		const before = slices[0]!.getAttribute('d')
+
+		view.update(revision(4))
+		const after = [...root.querySelectorAll('.dil-chart-slice')]
+		expect(after[0]).toBe(slices[0])
+		expect(after[0]!.getAttribute('d')).not.toBe(before)
+	})
+
 	it('keeps the caret of a focused input across a revision', () => {
 		const root = container()
 		const view = mount(root, { t: 'input', p: { value: 'typed' } })
