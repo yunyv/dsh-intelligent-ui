@@ -49,12 +49,12 @@ dsh plugin --profile desktop add dsh-intelligent-ui
 dsh plugin --profile desktop add github:yunyv/dsh-intelligent-ui
 ```
 
-装完**必须重启 App**。构建产物已经提交进仓库，所以从 git 安装不需要任何构建步骤，也不需要授予构建权限。
+要求 DSH **>= 0.3.0**（`engines.dsh`）：0.3.0 这一行的客户端跑 React 19，并把 `<包名>/client` 作为动态插件包提供。装完**必须重启 App**。构建产物已经提交进仓库，所以从 git 安装不需要任何构建步骤，也不需要授予构建权限。
 
 想锁定一个确切的产物，可以走 tarball：
 
 ```sh
-dsh plugin --profile desktop add ./dsh-intelligent-ui-0.1.0.tgz
+dsh plugin --profile desktop add ./dsh-intelligent-ui-0.2.0.tgz
 ```
 
 开发用 checkout：

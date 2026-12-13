@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs'
 /** The one place the id is written down: the client bundle id and the package name must agree. */
 const PLUGIN_ID = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).name
 
-/** Module specifiers the 0.2.0-rc.2 web shell shares into its frozen module table. */
+/** Module specifiers the 0.3.0 web shell shares into its frozen module table. */
 const PLATFORM_MODULES = [
 	'react',
 	'react/jsx-runtime',

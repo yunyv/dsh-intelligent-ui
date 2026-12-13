@@ -51,12 +51,12 @@ Or straight from the repository:
 dsh plugin --profile <profile> add github:yunyv/dsh-intelligent-ui
 ```
 
-Requires DSH **>= 0.2.1-rc.1** (`engines.dsh`). Then **restart the app**. The build output is committed, so a git install needs no build step and no build permission.
+Requires DSH **>= 0.3.0** (`engines.dsh`) — the 0.3.0 line is the one whose client runs React 19 and serves `<package>/client` as a dynamic plugin package. Then **restart the app**. The build output is committed, so a git install needs no build step and no build permission.
 
 From a tarball, if you prefer to pin an exact artifact:
 
 ```sh
-dsh plugin --profile <profile> add ./dsh-intelligent-ui-0.1.1.tgz
+dsh plugin --profile <profile> add ./dsh-intelligent-ui-0.2.0.tgz
 ```
 
 From a checkout, for development:
