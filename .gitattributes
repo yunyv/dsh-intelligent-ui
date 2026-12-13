@@ -1,2 +1,6 @@
+# One line ending everywhere: the byte-for-byte fixtures below compare checked-in
+# sources against generated files, so a CRLF checkout fails them on Windows.
+* text=auto eol=lf
+
 # Third-party code kept verbatim for provenance and offline builds.
 vendor/** linguist-vendored
