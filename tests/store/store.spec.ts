@@ -7,7 +7,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
 	ArtifactNotFoundError,
@@ -328,7 +328,11 @@ describe('on-disk format', () => {
 		const instance = store()
 		const v1 = instance.create({ sessionId: 's1', source: '<p>a</p>' })
 		instance.patch(v1.id, { oldText: 'a', newText: 'b' })
-		const tree = readdirSync(instance.root, { recursive: true, encoding: 'utf8' }).sort()
+		// `readdirSync` reports platform separators, while the documented layout is
+		// written with `/`; normalize so the assertion reads the same on Windows.
+		const tree = readdirSync(instance.root, { recursive: true, encoding: 'utf8' })
+			.map(entry => entry.split(sep).join('/'))
+			.sort()
 		expect(tree).toEqual([
 			'artifacts',
 			`artifacts/${v1.id}`,
